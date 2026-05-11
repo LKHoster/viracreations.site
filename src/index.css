@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 45 30% 92%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 45 30% 92%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 45 30% 92%;
+
+    --primary: 44 70% 52%;
+    --primary-foreground: 0 0% 5%;
+    --primary-glow: 48 90% 65%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 45 30% 92%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 45 10% 65%;
+
+    --accent: 44 70% 52%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 45 30% 95%;
+
+    --border: 44 30% 18%;
+    --input: 0 0% 14%;
+    --ring: 44 70% 52%;
+
+    --radius: 0.75rem;
+
+    --gold-1: 44 80% 38%;
+    --gold-2: 44 78% 55%;
+    --gold-3: 48 92% 70%;
+
+    --gradient-gold: linear-gradient(135deg, hsl(var(--gold-1)), hsl(var(--gold-2)) 50%, hsl(var(--gold-3)));
+    --gradient-gold-soft: linear-gradient(135deg, hsl(44 60% 45% / 0.18), hsl(48 80% 65% / 0.06));
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 4%), hsl(0 0% 2%));
+
+    --shadow-gold: 0 10px 40px -10px hsl(44 80% 50% / 0.45);
+    --shadow-gold-soft: 0 0 0 1px hsl(44 70% 50% / 0.15), 0 8px 30px -12px hsl(44 80% 50% / 0.3);
+    --glow-gold: 0 0 30px hsl(44 80% 55% / 0.45);
+
+    --sidebar-background: 0 0% 4%;
+    --sidebar-foreground: 45 30% 92%;
+    --sidebar-primary: 44 70% 52%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 45 30% 92%;
+    --sidebar-border: 44 30% 18%;
+    --sidebar-ring: 44 70% 52%;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 45 30% 92%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-image:
+      radial-gradient(ellipse at top, hsl(44 30% 10% / 0.35), transparent 60%),
+      radial-gradient(ellipse at bottom, hsl(44 30% 8% / 0.25), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Orbitron', 'Inter', sans-serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer utilities {
+  .text-gold-gradient {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-gold-gradient { background: var(--gradient-gold); }
+  .border-gold { border-color: hsl(var(--primary) / 0.45); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .shadow-gold-soft { box-shadow: var(--shadow-gold-soft); }
+  .glow-gold { box-shadow: var(--glow-gold); }
+  .hover-gold-glow { transition: box-shadow .35s ease, transform .35s ease, border-color .35s ease; }
+  .hover-gold-glow:hover { box-shadow: var(--glow-gold); border-color: hsl(var(--primary) / 0.7); transform: translateY(-2px); }
+  .grain::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(hsl(0 0% 100% / 0.04) 1px, transparent 1px);
+    background-size: 3px 3px; mix-blend-mode: overlay; opacity: 0.4;
+  }
+}
+
+/* Glitch background overlay */
+.glitch-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.glitch-bg::before,
+.glitch-bg::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      hsl(44 80% 50% / 0.05) 0px,
+      hsl(44 80% 50% / 0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  mix-blend-mode: overlay;
+  animation: glitch-shift 6s infinite steps(20);
+}
+.glitch-bg::after {
+  background:
+    linear-gradient(90deg, transparent 0%, hsl(44 90% 60% / 0.08) 50%, transparent 100%);
+  animation: glitch-scan 7s infinite linear;
+  mix-blend-mode: screen;
+}
+
+@keyframes glitch-shift {
+  0%, 100% { transform: translate(0,0); opacity: 0.5; }
+  20% { transform: translate(-2px, 1px); opacity: 0.7; }
+  40% { transform: translate(3px, -2px); opacity: 0.4; }
+  60% { transform: translate(-1px, 2px); opacity: 0.8; }
+  80% { transform: translate(2px, -1px); opacity: 0.5; }
+}
+@keyframes glitch-scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* Slide animations */
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slide-in-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-in-left { animation: slide-in-left 0.7s ease-out both; }
+.animate-slide-in-right { animation: slide-in-right 0.7s ease-out both; }
+.animate-slide-in-up { animation: slide-in-up 0.7s ease-out both; }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+/* Animated grid + sparkle particles background */
+.fx-grid {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background-image:
+    linear-gradient(hsl(44 70% 52% / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(44 70% 52% / 0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+  animation: grid-pan 30s linear infinite;
+}
+@keyframes grid-pan {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 60px 60px, 60px 60px; }
+}
+
+.fx-particles { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.fx-particles span {
+  position: absolute; display: block; width: 3px; height: 3px; border-radius: 50%;
+  background: hsl(var(--primary-glow)); opacity: 0;
+  box-shadow: 0 0 8px hsl(var(--primary-glow) / 0.8);
+  animation: float-up linear infinite;
+}
+@keyframes float-up {
+  0% { transform: translateY(20px) scale(0.6); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(-110vh) scale(1); opacity: 0; }
+}
+
+/* Outline text hover slide-fill */
+.text-outline {
+  -webkit-text-stroke: 1px hsl(var(--primary) / 0.7);
+  color: transparent;
+  background: linear-gradient(90deg, hsl(var(--primary)) 50%, transparent 50%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-position .8s ease;
+}
+.text-outline:hover { background-position: 0 0; color: transparent; }
